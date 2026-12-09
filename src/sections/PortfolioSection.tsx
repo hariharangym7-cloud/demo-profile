@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   Plus,
   ExternalLink,
@@ -8,6 +9,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { ProjectArtwork } from '../components/ProjectArtwork';
+import { AnimatedHeading, AnimatedKicker } from '../components/AnimatedText';
 import type { ProjectItem } from '../types';
 
 interface PortfolioSectionProps {
@@ -53,18 +55,24 @@ export function PortfolioSection({
     <div className="space-y-8">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-6">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-sm font-semibold text-red-600">Portfolio &amp; Future Plans</p>
-          <h1
+          <AnimatedKicker variant="perspective-flip" className="text-sm font-semibold text-red-600">
+            Portfolio &amp; Future Plans
+          </AnimatedKicker>
+          <AnimatedHeading
+            variant="perspective-flip"
+            text="Completed builds & upcoming engineering plans."
             className="font-display text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl"
-            style={{ textWrap: 'balance' }}
+          />
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.2 }}
+            className="text-base leading-relaxed text-zinc-600"
           >
-            Completed builds &amp; upcoming engineering plans.
-          </h1>
-          <p className="text-base leading-relaxed text-zinc-600">
             Persisted dynamically in the backend database. Includes completed internship work and
             sample <strong className="font-semibold text-zinc-900">Future Plans</strong>{' '}
             showcasing my full-stack architectural roadmap.
-          </p>
+          </motion.p>
         </div>
 
         <button
@@ -162,13 +170,16 @@ export function PortfolioSection({
       {/* Projects Grid */}
       {!loading && !error && filteredProjects.length > 0 && (
         <div className="grid gap-6 md:grid-cols-2">
-          {filteredProjects.map((project) => {
+          {filteredProjects.map((project, idx) => {
             const isCompleted = project.category === 'Completed Project';
             const isConfirming = confirmDeleteId === project.id;
 
             return (
-              <article
+              <motion.article
                 key={project.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.32, delay: Math.min(idx * 0.06, 0.3) }}
                 className="flex flex-col justify-between rounded-xl border border-zinc-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300 hover:shadow-[0_12px_28px_-14px_rgba(220,38,38,0.16)]"
               >
                 <div>
@@ -281,7 +292,7 @@ export function PortfolioSection({
                     )}
                   </div>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

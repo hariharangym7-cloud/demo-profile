@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Sidebar } from './components/Sidebar';
 import { CipherDemoModal } from './components/CipherDemoModal';
 import { AddProjectModal } from './components/AddProjectModal';
@@ -74,7 +75,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900">
+    <MotionConfig reducedMotion="never">
+      <div className="min-h-screen bg-white text-zinc-900">
       <Sidebar
         activeSection={activeSection}
         onSelectSection={handleSelectSection}
@@ -159,6 +161,7 @@ export default function App() {
         isOpen={resumeModalOpen}
         onClose={() => setResumeModalOpen(false)}
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

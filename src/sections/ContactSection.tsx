@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { motion } from 'motion/react';
 import {
   Mail,
   MapPin,
@@ -9,6 +10,7 @@ import {
   Send,
   CheckCircle2,
 } from 'lucide-react';
+import { AnimatedHeading, AnimatedKicker } from '../components/AnimatedText';
 
 interface ContactSectionProps {
   onOpenResume: () => void;
@@ -66,21 +68,32 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
   return (
     <div className="space-y-10">
       <header className="space-y-3 border-b border-zinc-200 pb-6">
-        <p className="text-sm font-semibold text-red-600">Contact</p>
-        <h1
+        <AnimatedKicker variant="ink-focus" className="text-sm font-semibold text-red-600">
+          Contact
+        </AnimatedKicker>
+        <AnimatedHeading
+          variant="ink-focus"
+          text="Let's connect about internships and full-stack roles."
           className="font-display text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl"
-          style={{ textWrap: 'balance' }}
+        />
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.22 }}
+          className="max-w-2xl text-base leading-relaxed text-zinc-600"
         >
-          Let&apos;s connect about internships and full-stack roles.
-        </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-zinc-600">
           Send a direct inquiry below—every message is saved securely to the backend database.
-        </p>
+        </motion.p>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         {/* Left Column: Contact Details, Social Links & Download CV */}
-        <div className="space-y-6 rounded-xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 flex flex-col justify-between">
+        <motion.div
+          initial={{ opacity: 0, x: -12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.4, delay: 0.12 }}
+          className="space-y-6 rounded-xl border border-zinc-200 bg-zinc-50/70 p-6 sm:p-8 flex flex-col justify-between"
+        >
           <div className="space-y-6">
             <div>
               <h2 className="font-display text-xl font-bold text-zinc-900">Direct Details</h2>
@@ -155,10 +168,15 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
               <span>Download CV</span>
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Right Column: Contact Form */}
-        <div className="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8">
+        <motion.div
+          initial={{ opacity: 0, x: 12 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.4, delay: 0.16 }}
+          className="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8"
+        >
           <h2 className="font-display text-xl font-bold text-zinc-900">Send a Message</h2>
           <p className="mt-1 text-sm text-zinc-600">
             Fill out the form and your note will be persisted directly via{' '}
@@ -242,7 +260,7 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
               <span>{submitting ? 'Sending...' : 'Send Message'}</span>
             </button>
           </form>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

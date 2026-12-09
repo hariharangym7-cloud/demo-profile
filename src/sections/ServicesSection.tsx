@@ -1,4 +1,6 @@
+import { motion } from 'motion/react';
 import { Code2, Shield, Database, ArrowRight } from 'lucide-react';
+import { AnimatedHeading, AnimatedKicker } from '../components/AnimatedText';
 import type { SectionId } from '../types';
 
 interface ServicesSectionProps {
@@ -36,23 +38,32 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
   return (
     <div className="space-y-10">
       <header className="space-y-3 border-b border-zinc-200 pb-6">
-        <p className="text-sm font-semibold text-red-600">Services &amp; Capabilities</p>
-        <h1
+        <AnimatedKicker variant="curtain-wipe" className="text-sm font-semibold text-red-600">
+          Services &amp; Capabilities
+        </AnimatedKicker>
+        <AnimatedHeading
+          variant="curtain-wipe"
+          text="What I design, architect, and ship."
           className="font-display text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl"
-          style={{ textWrap: 'balance' }}
+        />
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.2 }}
+          className="max-w-2xl text-base leading-relaxed text-zinc-600"
         >
-          What I design, architect, and ship.
-        </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-zinc-600">
           Focused engineering capabilities spanning modern frontend systems, resilient backend
           services, and security-aware software design.
-        </p>
+        </motion.p>
       </header>
 
       <div className="grid gap-6 md:grid-cols-3">
-        {CAPABILITIES.map(({ number, title, icon: Icon, summary, deliverables }) => (
-          <article
+        {CAPABILITIES.map(({ number, title, icon: Icon, summary, deliverables }, idx) => (
+          <motion.article
             key={number}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.38, delay: 0.12 + idx * 0.08 }}
             className="group flex flex-col justify-between rounded-xl border border-zinc-200 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-red-300 hover:shadow-[0_12px_30px_-14px_rgba(220,38,38,0.18)]"
           >
             <div className="space-y-4">
@@ -75,7 +86,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
             <div className="mt-6 pt-4 border-t border-zinc-100">
               <p className="text-xs font-medium text-zinc-500 leading-relaxed">{deliverables}</p>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
 

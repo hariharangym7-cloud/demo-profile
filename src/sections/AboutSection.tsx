@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Award, Briefcase, GraduationCap, Code2 } from 'lucide-react';
+import { AnimatedHeading, AnimatedKicker } from '../components/AnimatedText';
 
 type AboutTab = 'skills' | 'experience' | 'education';
 
@@ -9,21 +11,27 @@ export function AboutSection() {
   return (
     <div className="space-y-10">
       <header className="space-y-3 border-b border-zinc-200 pb-6">
-        <p className="text-sm font-semibold text-red-600">About &amp; Background</p>
-        <h1
+        <AnimatedKicker variant="cipher-decode" className="text-sm font-semibold text-red-600">
+          About &amp; Background
+        </AnimatedKicker>
+        <AnimatedHeading
+          variant="cipher-decode"
+          text="Engineering practical web software with cryptographic rigor."
           className="font-display text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl"
-          style={{ textWrap: 'balance' }}
+        />
+        <motion.p
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.25 }}
+          className="max-w-2xl text-base leading-relaxed text-zinc-600"
         >
-          Engineering practical web software with cryptographic rigor.
-        </h1>
-        <p className="max-w-2xl text-base leading-relaxed text-zinc-600">
           Based in Chennai, Tamil Nadu, I study at{' '}
           <strong className="font-semibold text-zinc-900">
             Dhanalakshmi College of Engineering
           </strong>{' '}
           and specialize in turning clean user interfaces, structured REST APIs, and database
           schemas into reliable full-stack applications.
-        </p>
+        </motion.p>
       </header>
 
       {/* Interactive Segmented Tab Controls */}
@@ -63,7 +71,14 @@ export function AboutSection() {
 
         {/* Experience Tab */}
         {activeTab === 'experience' && (
-          <div role="tabpanel" className="grid gap-6 md:grid-cols-2">
+          <motion.div
+            key="experience"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            role="tabpanel"
+            className="grid gap-6 md:grid-cols-2"
+          >
             <article className="rounded-xl border border-zinc-200 bg-white p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-500">
                 <span className="font-semibold text-red-600">Incoming Internship Offer</span>
@@ -118,12 +133,19 @@ export function AboutSection() {
                 </span>
               </div>
             </article>
-          </div>
+          </motion.div>
         )}
 
         {/* Skills Tab */}
         {activeTab === 'skills' && (
-          <div role="tabpanel" className="grid gap-6 md:grid-cols-3">
+          <motion.div
+            key="skills"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            role="tabpanel"
+            className="grid gap-6 md:grid-cols-3"
+          >
             <div className="rounded-xl border border-zinc-200 bg-white p-6 space-y-4">
               <h2 className="font-display text-lg font-bold text-zinc-900">
                 01. Frontend Engineering
@@ -168,12 +190,19 @@ export function AboutSection() {
                 <li>Vercel · Render · Netlify Ready</li>
               </ul>
             </div>
-          </div>
+          </motion.div>
         )}
 
         {/* Education Tab */}
         {activeTab === 'education' && (
-          <div role="tabpanel" className="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-5">
+          <motion.div
+            key="education"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            role="tabpanel"
+            className="rounded-xl border border-zinc-200 bg-white p-6 sm:p-8 space-y-5"
+          >
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <p className="text-xs font-semibold text-red-600">Undergraduate Engineering</p>
@@ -207,7 +236,7 @@ export function AboutSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
       </div>
     </div>
